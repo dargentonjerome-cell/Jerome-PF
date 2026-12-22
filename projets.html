@@ -123,6 +123,8 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
 .proj-photos.five figure{grid-column:span 2;}
 .proj-photos.five figure:nth-child(-n+2){grid-column:span 3;}
 .proj-steps.four{grid-template-columns:repeat(2,1fr);}
+.proj-photos.solo{grid-template-columns:1fr;}
+.proj-photos.solo img{aspect-ratio:auto;}
 .photo{display:block; position:relative; cursor:zoom-in;}
 .photo:hover img{border-color:var(--accent-cyan);}
 .photo-hint{position:absolute; right:8px; bottom:8px; padding:3px 8px; border-radius:3px; background:rgba(15,27,45,0.85); color:var(--text-paper); font-family:'IBM Plex Mono',monospace; font-size:11px;}
@@ -169,7 +171,7 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
 
 <header class="hero wrap">
   <h1>Mes projets perso, <span>côté hardware et côté software.</span></h1>
-  <p class="lede">Je partage ici ce que je réalise sur mon temps libre, en photos et au fil de l'avancement, ainsi que mon immersion en entreprise.</p>
+  <p class="lede">Je partage ici ce que je réalise sur mon temps libre, en photos et au fil de l'avancement, ainsi que des réalisations en formation et en entreprise.</p>
   <div class="btn-row">
     <a class="btn" href="#hardware">Hardware</a>
     <a class="btn btn-projets" href="#software">Software</a>
@@ -242,6 +244,22 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
     </div>
     <div class="proj-tags"><span class="tl-tag">ScanTool</span><span class="tl-tag">Logiciel libre</span><span class="tl-tag">Linux Mint</span><span class="tl-tag">OBD-II</span></div>
   </article>
+  <article class="proj" id="glpi">
+    <div class="proj-top"><h3>Gestion de tickets avec GLPI</h3><span class="status-tag status-ok">EN FORMATION</span></div>
+    <p class="proj-intro">Pendant ma formation, j'ai pratiqué le support aux utilisateurs avec GLPI, un outil de gestion des services informatiques (ITSM).</p>
+    <div class="proj-steps">
+      <div><h4>Objectif</h4><p>Traiter les demandes des utilisateurs et garder une trace de chaque intervention.</p></div>
+      <div><h4>Ce que j'ai fait</h4><p>Suivi des tickets qui me sont attribués : description de l'incident, réponse à l'utilisateur, solution et mise à jour du statut.</p></div>
+      <div><h4>Exemples</h4><p>Navigateur Chrome bloqué, relancé avec le gestionnaire des tâches. Caméra en panne avant une visioconférence, avec Teams sur mobile comme solution de secours.</p></div>
+    </div>
+    <div class="proj-photos solo">
+      <figure>
+        <a class="photo" href="images/glpi-tickets.png"><img src="images/glpi-tickets.png" alt="Liste de tickets GLPI attribués à Jérôme Dargenton, avec les noms des demandeurs masqués" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
+        <figcaption>Mes tickets dans GLPI : 54 au total. Les données des demandeurs sont masquées.</figcaption>
+      </figure>
+    </div>
+    <div class="proj-tags"><span class="tl-tag">GLPI</span><span class="tl-tag">ITSM</span><span class="tl-tag">Support utilisateur</span><span class="tl-tag">Suivi d'incidents</span></div>
+  </article>
 </section>
 
 <section id="immersion" class="wrap">
@@ -287,7 +305,7 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
     var ratio = Math.min((window.innerWidth - 32) / image.naturalWidth, (window.innerHeight - 190) / image.naturalHeight, 2.5);
     var width = Math.round(image.naturalWidth * ratio);
     var height = Math.round(image.naturalHeight * ratio);
-    var zoom = viewer.classList.contains('zoomed') ? 2 : 1;
+    var zoom = viewer.classList.contains('zoomed') ? Math.min(Math.max(2, 1 / ratio), 4) : 1;
     stage.style.maxHeight = (window.innerHeight - 190) + 'px';
     image.style.width = width * zoom + 'px';
     image.style.height = height * zoom + 'px';
@@ -308,6 +326,7 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
         if(!viewer.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         photos = links;
+        viewer.querySelectorAll('[data-go]').forEach(function(b){ b.hidden = links.length < 2; });
         viewer.showModal();
         show(i);
       });
