@@ -118,6 +118,7 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
 .proj-steps p{font-size:13.5px; color:var(--text-muted);}
 .proj-photos{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
 .proj-photos img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border:1px solid var(--border-soft); border-radius:4px;}
+.proj-photos.duo{grid-template-columns:repeat(2,1fr);}
 .photo{display:block; position:relative; cursor:zoom-in;}
 .photo:hover img{border-color:var(--accent-cyan);}
 .photo-hint{position:absolute; right:8px; bottom:8px; padding:3px 8px; border-radius:3px; background:rgba(15,27,45,0.85); color:var(--text-paper); font-family:'IBM Plex Mono',monospace; font-size:11px;}
@@ -135,7 +136,7 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
 .proj-tags .tl-tag{margin-top:0;}
 
 @media (max-width:760px){
-  .proj-steps, .proj-photos{grid-template-columns:1fr;}
+  .proj-steps, .proj-photos, .proj-photos.duo{grid-template-columns:1fr;}
   .proj{padding:20px;}
   .viewer-bar{gap:8px;}
   .viewer-bar .btn{padding:11px 12px; font-size:12px;}
@@ -182,18 +183,14 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
       <div><h4>Ce que j'ai fait</h4><p>J'ai ouvert le PC pour contrôler l'état des composants et le dépoussiérer. J'ai ensuite partitionné le SSD pour installer Linux Mint à côté de Windows, en double démarrage.</p></div>
       <div><h4>Résultat</h4><p>Je choisis Windows ou Linux au démarrage, et le PC continue de servir.</p></div>
     </div>
-    <div class="proj-photos">
-      <figure>
-        <a class="photo" href="images/pc1-gestion-des-disques.jpg"><img src="images/pc1-gestion-des-disques.jpg" alt="Gestion des disques de Windows affichant les partitions du SSD" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
-        <figcaption>1. État des disques sous Windows, avant le partitionnement</figcaption>
-      </figure>
+    <div class="proj-photos duo">
       <figure>
         <a class="photo" href="images/pc1-gparted.jpg"><img src="images/pc1-gparted.jpg" alt="GParted affichant un espace non alloué de 41,90 Gio sur le SSD" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
-        <figcaption>2. Environ 42 Go libérés pour Linux avec GParted</figcaption>
+        <figcaption>1. Environ 42 Go libérés pour Linux avec GParted</figcaption>
       </figure>
       <figure>
         <a class="photo" href="images/pc1-linux-mint.jpg"><img src="images/pc1-linux-mint.jpg" alt="Bureau de Linux Mint sur le PC portable MSI" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
-        <figcaption>3. Linux Mint lancé sur le PC, avant son installation</figcaption>
+        <figcaption>2. Linux Mint lancé sur le PC, avant son installation</figcaption>
       </figure>
     </div>
     <div class="proj-tags"><span class="tl-tag">Maintenance</span><span class="tl-tag">Partitionnement</span><span class="tl-tag">Double démarrage</span><span class="tl-tag">Linux Mint</span><span class="tl-tag">GParted</span></div>
