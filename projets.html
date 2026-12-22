@@ -118,13 +118,27 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
 .proj-steps p{font-size:13.5px; color:var(--text-muted);}
 .proj-photos{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
 .proj-photos img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border:1px solid var(--border-soft); border-radius:4px;}
+.photo{display:block; position:relative; cursor:zoom-in;}
+.photo:hover img{border-color:var(--accent-cyan);}
+.photo-hint{position:absolute; right:8px; bottom:8px; padding:3px 8px; border-radius:3px; background:rgba(15,27,45,0.85); color:var(--text-paper); font-family:'IBM Plex Mono',monospace; font-size:11px;}
 .proj-photos figcaption{font-size:12.5px; color:var(--text-muted); margin-top:8px;}
+.viewer{width:100%; height:100%; max-width:none; max-height:none; border:0; padding:16px; background:rgba(15,27,45,0.96); color:var(--text-paper);}
+.viewer[open]{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;}
+.viewer::backdrop{background:var(--bg-ink);}
+.viewer-stage{max-width:100%; overflow:auto; border-radius:4px;}
+.viewer img{display:block; max-width:none; cursor:zoom-in;}
+.viewer.zoomed img{cursor:zoom-out;}
+.viewer p{font-size:14.5px; text-align:center;}
+.viewer-bar{display:flex; flex-wrap:wrap; justify-content:center; gap:12px;}
+.viewer-bar .btn{cursor:pointer;}
 .proj-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
 .proj-tags .tl-tag{margin-top:0;}
 
 @media (max-width:760px){
   .proj-steps, .proj-photos{grid-template-columns:1fr;}
   .proj{padding:20px;}
+  .viewer-bar{gap:8px;}
+  .viewer-bar .btn{padding:11px 12px; font-size:12px;}
   .hero-grid, .diag-grid, .info-grid, .contact-panel{grid-template-columns:1fr;}
   .nav-inner{height:auto; padding-top:12px; padding-bottom:12px; flex-wrap:wrap; gap:8px 20px;}
   .nav-links{gap:14px;}
@@ -170,15 +184,15 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
     </div>
     <div class="proj-photos">
       <figure>
-        <img src="images/pc1-gestion-des-disques.jpg" alt="Gestion des disques de Windows affichant les partitions du SSD" loading="lazy">
+        <a class="photo" href="images/pc1-gestion-des-disques.jpg"><img src="images/pc1-gestion-des-disques.jpg" alt="Gestion des disques de Windows affichant les partitions du SSD" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
         <figcaption>1. État des disques sous Windows, avant le partitionnement</figcaption>
       </figure>
       <figure>
-        <img src="images/pc1-gparted.jpg" alt="GParted affichant un espace non alloué de 41,90 Gio sur le SSD" loading="lazy">
+        <a class="photo" href="images/pc1-gparted.jpg"><img src="images/pc1-gparted.jpg" alt="GParted affichant un espace non alloué de 41,90 Gio sur le SSD" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
         <figcaption>2. Environ 42 Go libérés pour Linux avec GParted</figcaption>
       </figure>
       <figure>
-        <img src="images/pc1-linux-mint.jpg" alt="Bureau de Linux Mint sur le PC portable MSI" loading="lazy">
+        <a class="photo" href="images/pc1-linux-mint.jpg"><img src="images/pc1-linux-mint.jpg" alt="Bureau de Linux Mint sur le PC portable MSI" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
         <figcaption>3. Linux Mint lancé sur le PC, avant son installation</figcaption>
       </figure>
     </div>
@@ -194,15 +208,15 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
     </div>
     <div class="proj-photos">
       <figure>
-        <img src="images/pc2-ouvert.jpg" alt="Intérieur du PC portable : batterie, carte mère, dissipateur et ventilateur" loading="lazy">
+        <a class="photo" href="images/pc2-ouvert.jpg"><img src="images/pc2-ouvert.jpg" alt="Intérieur du PC portable : batterie, carte mère, dissipateur et ventilateur" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
         <figcaption>1. Contrôle des composants et dépoussiérage</figcaption>
       </figure>
       <figure>
-        <img src="images/pc2-demarrage-usb.jpg" alt="Menu de démarrage du PC portable ASUS avec la clé USB sélectionnée" loading="lazy">
+        <a class="photo" href="images/pc2-demarrage-usb.jpg"><img src="images/pc2-demarrage-usb.jpg" alt="Menu de démarrage du PC portable ASUS avec la clé USB sélectionnée" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
         <figcaption>2. Démarrage sur la clé USB</figcaption>
       </figure>
       <figure>
-        <img src="images/pc2-terminal.jpg" alt="Terminal Linux Mint pendant la mise à jour de la liste des paquets" loading="lazy">
+        <a class="photo" href="images/pc2-terminal.jpg"><img src="images/pc2-terminal.jpg" alt="Terminal Linux Mint pendant la mise à jour de la liste des paquets" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
         <figcaption>3. Mise à jour des paquets sous Linux Mint</figcaption>
       </figure>
     </div>
@@ -227,6 +241,79 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
 </section>
 
 <footer>© 2026 Jérôme Dargenton — Portfolio technicien informatique</footer>
+
+<dialog class="viewer" aria-label="Photo agrandie">
+  <div class="viewer-stage"><img alt=""></div>
+  <p></p>
+  <div class="viewer-bar">
+    <button type="button" class="btn btn-ghost" data-go="-1">← Précédente</button>
+    <button type="button" class="btn" data-close>Fermer</button>
+    <button type="button" class="btn btn-ghost" data-go="1">Suivante →</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var viewer = document.querySelector('.viewer');
+  var stage = viewer.querySelector('.viewer-stage');
+  var image = viewer.querySelector('img');
+  var caption = viewer.querySelector('p');
+  var photos = [], index = 0;
+
+  // Agrandit la photo jusqu'à l'espace disponible, sans dépasser 2,5 fois sa taille réelle.
+  function resize(){
+    if(!image.naturalWidth) return;
+    var ratio = Math.min((window.innerWidth - 32) / image.naturalWidth, (window.innerHeight - 190) / image.naturalHeight, 2.5);
+    var width = Math.round(image.naturalWidth * ratio);
+    var height = Math.round(image.naturalHeight * ratio);
+    var zoom = viewer.classList.contains('zoomed') ? 2 : 1;
+    stage.style.maxHeight = (window.innerHeight - 190) + 'px';
+    image.style.width = width * zoom + 'px';
+    image.style.height = height * zoom + 'px';
+  }
+  function show(i){
+    index = (i + photos.length) % photos.length;
+    var photo = photos[index];
+    viewer.classList.remove('zoomed');
+    image.src = photo.href;
+    image.alt = photo.querySelector('img').alt;
+    caption.textContent = photo.parentNode.querySelector('figcaption').textContent;
+    resize();
+  }
+  document.querySelectorAll('.proj-photos').forEach(function(group){
+    var links = Array.prototype.slice.call(group.querySelectorAll('.photo'));
+    links.forEach(function(link, i){
+      link.addEventListener('click', function(e){
+        if(!viewer.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        photos = links;
+        viewer.showModal();
+        show(i);
+      });
+    });
+  });
+  // Un clic sur la photo agrandie zoome à l'endroit touché ; un second clic revient à la vue entière.
+  image.addEventListener('click', function(e){
+    var box = image.getBoundingClientRect();
+    var x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+    viewer.classList.toggle('zoomed');
+    resize();
+    stage.scrollLeft = x * stage.scrollWidth - stage.clientWidth / 2;
+    stage.scrollTop = y * stage.scrollHeight - stage.clientHeight / 2;
+  });
+  image.addEventListener('load', resize);
+  window.addEventListener('resize', resize);
+  viewer.addEventListener('click', function(e){
+    var step = e.target.getAttribute('data-go');
+    if(step) show(index + Number(step));
+    else if(e.target === viewer || e.target.hasAttribute('data-close')) viewer.close();
+  });
+  viewer.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft') show(index - 1);
+    if(e.key === 'ArrowRight') show(index + 1);
+  });
+})();
+</script>
 
 </body>
 </html>
