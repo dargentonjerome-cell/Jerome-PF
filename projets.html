@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projets perso — Jérôme Dargenton</title>
+<meta name="description" content="Les projets personnels de Jérôme Dargenton, technicien informatique : hardware et software.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --bg-ink:#0F1B2D;
+  --bg-panel:#16283F;
+  --text-paper:#E8E4D8;
+  --text-muted:#8FA0B8;
+  --accent-copper:#C9803F;
+  --accent-cyan:#5FB3AA;
+  --accent-red:#D06A4A;
+  --grid-line:rgba(232,228,216,0.06);
+  --border-soft:rgba(232,228,216,0.12);
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  background-color:var(--bg-ink);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:32px 32px;
+  color:var(--text-paper);
+  font-family:'IBM Plex Sans', sans-serif;
+  line-height:1.6;
+}
+
+a{color:inherit;}
+.wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+.nav{position:sticky; top:0; z-index:50; background:rgba(15,27,45,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--border-soft);}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; height:60px;}
+.nav-logo{font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600;}
+.nav-logo .dot{color:var(--accent-copper);}
+.nav-links{display:flex; gap:24px; list-style:none;}
+.nav-links a{font-family:'IBM Plex Mono',monospace; font-size:12px; text-decoration:none; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;}
+.nav-links a:hover{color:var(--accent-copper);}
+
+.hero{padding:64px 28px 56px;}
+.ticket-meta{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; font-family:'IBM Plex Mono',monospace; font-size:12px;}
+.pill{padding:4px 10px; border-radius:3px; border:1px solid; text-transform:uppercase; letter-spacing:0.04em; font-size:11px;}
+.pill-status{color:var(--accent-cyan); border-color:var(--accent-cyan); background:rgba(95,179,170,0.08);}
+.pill-priority{color:var(--accent-red); border-color:var(--accent-red); background:rgba(208,106,74,0.08);}
+.pill-id{color:var(--text-muted); border-color:var(--border-soft);}
+
+.hero-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:48px; align-items:start;}
+.hero h1{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:clamp(26px,4vw,38px); line-height:1.3; margin-bottom:18px;}
+.hero h1 span{color:var(--accent-copper);}
+.hero p.lede{color:var(--text-muted); font-size:16px; max-width:54ch; margin-bottom:28px;}
+
+.btn-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px;}
+.btn{font-family:'IBM Plex Mono',monospace; font-size:13px; text-decoration:none; padding:11px 20px; border-radius:3px; border:1px solid var(--accent-copper); color:var(--bg-ink); background:var(--accent-copper); font-weight:500;}
+.btn-projets{background:var(--accent-cyan); border-color:var(--accent-cyan);}
+.btn-ghost{background:transparent; color:var(--text-paper); border-color:var(--border-soft);}
+.btn-ghost:hover{border-color:var(--accent-cyan); color:var(--accent-cyan);}
+
+.term{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; padding:20px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; min-height:200px;}
+.term-bar{display:flex; gap:6px; margin-bottom:16px;}
+.term-bar span{width:9px; height:9px; border-radius:50%; background:var(--border-soft);}
+.term-line{color:var(--text-muted); margin-bottom:6px;}
+.term-line .ok{color:var(--accent-cyan);}
+.term-cursor{display:inline-block; width:7px; height:14px; background:var(--accent-copper); vertical-align:-2px; animation:blink 1s steps(1) infinite;}
+@media (prefers-reduced-motion:reduce){.term-cursor{animation:none;}}
+@keyframes blink{50%{opacity:0;}}
+
+section.wrap{padding-top:60px; padding-bottom:60px; border-top:1px solid var(--border-soft);}
+.eyebrow{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent-copper); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;}
+h2{font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:600; margin-bottom:8px;}
+.section-sub{color:var(--text-muted); max-width:58ch; margin-bottom:32px;}
+
+.diag-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+.check-item{display:flex; justify-content:space-between; align-items:center; gap:16px; background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:5px; padding:16px 18px;}
+.check-item .title{font-weight:500; font-size:14.5px; margin-bottom:4px;}
+.check-item .desc{font-size:13px; color:var(--text-muted);}
+.status-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; padding:3px 9px; border-radius:3px; white-space:nowrap; flex-shrink:0;}
+.status-ok{background:rgba(95,179,170,0.12); color:var(--accent-cyan);}
+.status-wip{background:rgba(201,128,63,0.14); color:var(--accent-copper);}
+
+.timeline{display:flex; flex-direction:column; gap:14px;}
+.tl-item{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; padding:20px 22px;}
+.tl-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:8px;}
+.tl-top h3{font-size:15.5px; font-weight:600;}
+.tl-date{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-muted); white-space:nowrap;}
+.tl-item p{font-size:13.5px; color:var(--text-muted); margin-top:6px;}
+.tl-item ul{margin:8px 0 0 18px; font-size:13.5px; color:var(--text-muted);}
+.tl-tag{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent-cyan); border:1px solid rgba(95,179,170,0.35); padding:2px 8px; border-radius:3px; margin-top:8px;}
+
+.info-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+.info-card{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; padding:20px;}
+.info-card h3{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--accent-copper); text-transform:uppercase; margin-bottom:10px;}
+.info-card ul{list-style:none; font-size:13.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:6px;}
+
+.contact-panel{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:8px; padding:36px; display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+.contact-panel h3{font-family:'IBM Plex Mono',monospace; font-size:18px; margin-bottom:10px;}
+.contact-list{list-style:none; display:flex; flex-direction:column; gap:14px; margin-top:18px;}
+.contact-list a{text-decoration:none; font-size:14px; display:flex; align-items:center; gap:10px;}
+.contact-list a:hover{color:var(--accent-copper);}
+.contact-list .k{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-muted); width:64px; flex-shrink:0; text-transform:uppercase;}
+
+footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-muted); border-top:1px solid var(--border-soft);}
+
+.proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+.proj-card{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; overflow:hidden;}
+.proj-card img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover;}
+.proj-body{padding:20px 22px;}
+.proj-body h3{font-size:15.5px; font-weight:600; margin-bottom:4px;}
+.proj-body p{font-size:13.5px; color:var(--text-muted); margin-top:6px;}
+.proj-empty{border:1px dashed var(--border-soft); border-radius:6px; padding:28px 22px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--text-muted);}
+.proj-empty .wip{color:var(--accent-copper);}
+
+@media (max-width:760px){
+  .proj-grid{grid-template-columns:1fr;}
+  .hero-grid, .diag-grid, .info-grid, .contact-panel{grid-template-columns:1fr;}
+  .nav-inner{height:auto; padding-top:12px; padding-bottom:12px; flex-wrap:wrap; gap:8px 20px;}
+  .nav-links{gap:14px;}
+  section{scroll-margin-top:80px;}
+}
+:focus-visible{outline:2px solid var(--accent-cyan); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-logo">J_DARGENTON<span class="dot">.</span>SYS</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="#hardware">Hardware</a></li>
+      <li><a href="#software">Software</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <h1>Mes projets perso, <span>côté hardware et côté software.</span></h1>
+  <p class="lede">Je partage ici ce que je réalise sur mon temps libre, en photos et au fil de l'avancement.</p>
+  <div class="btn-row">
+    <a class="btn" href="#hardware">Hardware</a>
+    <a class="btn btn-projets" href="#software">Software</a>
+    <a class="btn btn-ghost" href="index.html">Retour à l'accueil</a>
+  </div>
+</header>
+
+<!-- Modèle de projet, à copier dans <div class="proj-grid"> :
+<article class="proj-card">
+  <img src="images/nom-de-la-photo.jpg" alt="Description de la photo">
+  <div class="proj-body">
+    <h3>Titre du projet</h3>
+    <span class="tl-date">Mois année</span>
+    <p>Ce que j'ai fait, avec quoi, et ce que j'ai appris.</p>
+    <span class="tl-tag">Mot-clé</span>
+  </div>
+</article>
+-->
+
+<section id="hardware" class="wrap">
+  <div class="eyebrow">Atelier</div>
+  <h2>Hardware</h2>
+  <p class="section-sub">Ce que je fais côté matériel.</p>
+  <!-- Quand le premier projet est ajouté, remplacer ce bloc par <div class="proj-grid"> … </div> -->
+  <div class="proj-empty"><span class="wip">[EN COURS]</span> Premier projet bientôt en ligne.</div>
+</section>
+
+<section id="software" class="wrap">
+  <div class="eyebrow">Terminal</div>
+  <h2>Software</h2>
+  <p class="section-sub">Ce que je fais côté logiciel.</p>
+  <!-- Quand le premier projet est ajouté, remplacer ce bloc par <div class="proj-grid"> … </div> -->
+  <div class="proj-empty"><span class="wip">[EN COURS]</span> Premier projet bientôt en ligne.</div>
+</section>
+
+<footer>© 2026 Jérôme Dargenton — Portfolio technicien informatique</footer>
+
+</body>
+</html>
