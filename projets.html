@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projets perso — Jérôme Dargenton</title>
-<meta name="description" content="Les projets personnels de Jérôme Dargenton, technicien informatique : hardware et software.">
+<meta name="description" content="Les projets personnels de Jérôme Dargenton, technicien informatique, et son immersion en entreprise.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
@@ -119,6 +119,10 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
 .proj-photos{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
 .proj-photos img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border:1px solid var(--border-soft); border-radius:4px;}
 .proj-photos.duo{grid-template-columns:repeat(2,1fr);}
+.proj-photos.five{grid-template-columns:repeat(6,1fr);}
+.proj-photos.five figure{grid-column:span 2;}
+.proj-photos.five figure:nth-child(-n+2){grid-column:span 3;}
+.proj-steps.four{grid-template-columns:repeat(2,1fr);}
 .photo{display:block; position:relative; cursor:zoom-in;}
 .photo:hover img{border-color:var(--accent-cyan);}
 .photo-hint{position:absolute; right:8px; bottom:8px; padding:3px 8px; border-radius:3px; background:rgba(15,27,45,0.85); color:var(--text-paper); font-family:'IBM Plex Mono',monospace; font-size:11px;}
@@ -136,7 +140,8 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
 .proj-tags .tl-tag{margin-top:0;}
 
 @media (max-width:760px){
-  .proj-steps, .proj-photos, .proj-photos.duo{grid-template-columns:1fr;}
+  .proj-steps, .proj-steps.four, .proj-photos, .proj-photos.duo, .proj-photos.five{grid-template-columns:1fr;}
+  .proj-photos.five figure, .proj-photos.five figure:nth-child(-n+2){grid-column:auto;}
   .proj{padding:20px;}
   .viewer-bar{gap:8px;}
   .viewer-bar .btn{padding:11px 12px; font-size:12px;}
@@ -157,16 +162,18 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
       <li><a href="index.html">Accueil</a></li>
       <li><a href="#hardware">Hardware</a></li>
       <li><a href="#software">Software</a></li>
+      <li><a href="#immersion">Immersion</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero wrap">
   <h1>Mes projets perso, <span>côté hardware et côté software.</span></h1>
-  <p class="lede">Je partage ici ce que je réalise sur mon temps libre, en photos et au fil de l'avancement.</p>
+  <p class="lede">Je partage ici ce que je réalise sur mon temps libre, en photos et au fil de l'avancement, ainsi que mon immersion en entreprise.</p>
   <div class="btn-row">
     <a class="btn" href="#hardware">Hardware</a>
     <a class="btn btn-projets" href="#software">Software</a>
+    <a class="btn btn-ghost" href="#immersion">Immersion en entreprise</a>
     <a class="btn btn-ghost" href="index.html">Retour à l'accueil</a>
   </div>
 </header>
@@ -234,6 +241,45 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
       <div><h4>Prochaine étape</h4><p>Installer ScanTool, recevoir l'adaptateur OBD, en cours d'achat, puis faire les premiers essais sur un véhicule.</p></div>
     </div>
     <div class="proj-tags"><span class="tl-tag">ScanTool</span><span class="tl-tag">Logiciel libre</span><span class="tl-tag">Linux Mint</span><span class="tl-tag">OBD-II</span></div>
+  </article>
+</section>
+
+<section id="immersion" class="wrap">
+  <div class="eyebrow">En entreprise</div>
+  <h2>Immersion</h2>
+  <p class="section-sub">Deux jours au sein de l'équipe SI de Simplon Grand Ouest, à l'issue de ma formation.</p>
+  <article class="proj">
+    <div class="proj-top"><h3>Migration d'un parc de PC portables vers Windows 11</h3><span class="status-tag status-ok">17 – 18 DÉC. 2026</span></div>
+    <p class="proj-intro">Un déploiement en série réalisé à trois, avec de vraies pannes à diagnostiquer.</p>
+    <div class="proj-steps four">
+      <div><h4>Objectif</h4><p>Passer les postes de Windows 10, dont le support a pris fin en octobre 2025, à Windows 11, et tracer chaque intervention dans l'inventaire du parc.</p></div>
+      <div><h4>Ce que nous avons fait</h4><p>Installation de Windows 11 par le serveur de déploiement, contrôle de chaque poste, inventaire du parc, puis rangement du matériel et des locaux.</p></div>
+      <div><h4>Difficultés et solutions</h4><p>Certains postes n'obtenaient pas d'adresse IP (DHCP) ou n'accédaient pas au partage de déploiement. Nous avons vérifié le réseau, puis installé les postes bloqués par clé USB.</p></div>
+      <div><h4>Résultat</h4><p>40 PC portables remasterisés en deux jours, dont 39 prêts à l'emploi, et 40 PC recensés dans l'inventaire : 26 Lenovo, 10 Dell et 4 HP.</p></div>
+    </div>
+    <div class="proj-photos five">
+      <figure>
+        <a class="photo" href="images/immersion-demarrage-reseau.jpg"><img src="images/immersion-demarrage-reseau.jpg" alt="Menu de démarrage d'un PC portable avec l'option PXE BOOT sélectionnée" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
+        <figcaption>1. Démarrage du poste par le réseau (PXE)</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="images/immersion-mdt.jpg"><img src="images/immersion-mdt.jpg" alt="Écran de Microsoft Deployment Toolkit sur un PC portable Dell" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
+        <figcaption>2. Déploiement avec Microsoft Deployment Toolkit</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="images/immersion-banc.jpg"><img src="images/immersion-banc.jpg" alt="Rangée de PC portables en cours d'installation sur une table" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
+        <figcaption>3. Le banc de masterisation</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="images/immersion-deploiement-serie.jpg"><img src="images/immersion-deploiement-serie.jpg" alt="Trois PC portables en cours d'installation en même temps" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
+        <figcaption>4. Plusieurs postes installés en parallèle</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="images/immersion-stock.jpg"><img src="images/immersion-stock.jpg" alt="Piles de PC portables sur des tables" loading="lazy"><span class="photo-hint" aria-hidden="true">⤢ Agrandir</span></a>
+        <figcaption>5. La zone de rangement</figcaption>
+      </figure>
+    </div>
+    <div class="proj-tags"><span class="tl-tag">Windows 11</span><span class="tl-tag">Microsoft Deployment Toolkit</span><span class="tl-tag">PXE</span><span class="tl-tag">DHCP</span><span class="tl-tag">Inventaire de parc</span><span class="tl-tag">Travail en équipe</span></div>
   </article>
 </section>
 
