@@ -107,17 +107,24 @@ h2{font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:600; margi
 
 footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-muted); border-top:1px solid var(--border-soft);}
 
-.proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
-.proj-card{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; overflow:hidden;}
-.proj-card img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover;}
-.proj-body{padding:20px 22px;}
-.proj-body h3{font-size:15.5px; font-weight:600; margin-bottom:4px;}
-.proj-body p{font-size:13.5px; color:var(--text-muted); margin-top:6px;}
-.proj-empty{border:1px dashed var(--border-soft); border-radius:6px; padding:28px 22px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--text-muted);}
-.proj-empty .wip{color:var(--accent-copper);}
+.proj{background:var(--bg-panel); border:1px solid var(--border-soft); border-radius:6px; padding:26px 28px;}
+.proj + .proj{margin-top:22px;}
+.proj{scroll-margin-top:90px;}
+.proj-top{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:6px;}
+.proj-top h3{font-size:18px; font-weight:600; line-height:1.4;}
+.proj-intro{font-size:14.5px; color:var(--text-muted); max-width:72ch;}
+.proj-steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:20px 0;}
+.proj-steps h4{font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; color:var(--accent-copper); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;}
+.proj-steps p{font-size:13.5px; color:var(--text-muted);}
+.proj-photos{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+.proj-photos img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border:1px solid var(--border-soft); border-radius:4px;}
+.proj-photos figcaption{font-size:12.5px; color:var(--text-muted); margin-top:8px;}
+.proj-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+.proj-tags .tl-tag{margin-top:0;}
 
 @media (max-width:760px){
-  .proj-grid{grid-template-columns:1fr;}
+  .proj-steps, .proj-photos{grid-template-columns:1fr;}
+  .proj{padding:20px;}
   .hero-grid, .diag-grid, .info-grid, .contact-panel{grid-template-columns:1fr;}
   .nav-inner{height:auto; padding-top:12px; padding-bottom:12px; flex-wrap:wrap; gap:8px 20px;}
   .nav-links{gap:14px;}
@@ -149,32 +156,74 @@ footer{padding:32px 0; text-align:center; font-family:'IBM Plex Mono',monospace;
   </div>
 </header>
 
-<!-- Modèle de projet, à copier dans <div class="proj-grid"> :
-<article class="proj-card">
-  <img src="images/nom-de-la-photo.jpg" alt="Description de la photo">
-  <div class="proj-body">
-    <h3>Titre du projet</h3>
-    <span class="tl-date">Mois année</span>
-    <p>Ce que j'ai fait, avec quoi, et ce que j'ai appris.</p>
-    <span class="tl-tag">Mot-clé</span>
-  </div>
-</article>
--->
-
 <section id="hardware" class="wrap">
   <div class="eyebrow">Atelier</div>
   <h2>Hardware</h2>
-  <p class="section-sub">Ce que je fais côté matériel.</p>
-  <!-- Quand le premier projet est ajouté, remplacer ce bloc par <div class="proj-grid"> … </div> -->
-  <div class="proj-empty"><span class="wip">[EN COURS]</span> Premier projet bientôt en ligne.</div>
+  <p class="section-sub">Donner une seconde vie à deux vieux PC de la maison, plutôt que de les jeter.</p>
+  <article class="proj">
+    <div class="proj-top"><h3>PC portable MSI : Windows et Linux au choix</h3><span class="status-tag status-ok">TERMINÉ</span></div>
+    <p class="proj-intro">Ce PC commençait à montrer ses limites, mais il dispose de 32 Go de mémoire DDR4. Plutôt que de le remplacer, je prolonge sa durée de vie.</p>
+    <div class="proj-steps">
+      <div><h4>Problème</h4><p>Des performances en baisse et un SSD de 120 Go seulement pour le système.</p></div>
+      <div><h4>Ce que j'ai fait</h4><p>J'ai partitionné le SSD pour installer Linux Mint à côté de Windows, en double démarrage.</p></div>
+      <div><h4>Résultat</h4><p>Je choisis Windows ou Linux au démarrage, et le PC continue de servir.</p></div>
+    </div>
+    <div class="proj-photos">
+      <figure>
+        <img src="images/pc1-gestion-des-disques.jpg" alt="Gestion des disques de Windows affichant les partitions du SSD" loading="lazy">
+        <figcaption>1. État des disques sous Windows, avant le partitionnement</figcaption>
+      </figure>
+      <figure>
+        <img src="images/pc1-gparted.jpg" alt="GParted affichant un espace non alloué de 41,90 Gio sur le SSD" loading="lazy">
+        <figcaption>2. Environ 42 Go libérés pour Linux avec GParted</figcaption>
+      </figure>
+      <figure>
+        <img src="images/pc1-linux-mint.jpg" alt="Bureau de Linux Mint sur le PC portable MSI" loading="lazy">
+        <figcaption>3. Linux Mint lancé sur le PC, avant son installation</figcaption>
+      </figure>
+    </div>
+    <div class="proj-tags"><span class="tl-tag">Partitionnement</span><span class="tl-tag">Double démarrage</span><span class="tl-tag">Linux Mint</span><span class="tl-tag">GParted</span></div>
+  </article>
+  <article class="proj">
+    <div class="proj-top"><h3>PC portable ASUS : de Windows à Linux Mint</h3><span class="status-tag status-ok">TERMINÉ</span></div>
+    <p class="proj-intro">Un portable aux performances très limitées, qui plantait au démarrage.</p>
+    <div class="proj-steps">
+      <div><h4>Problème</h4><p>Windows était beaucoup trop lourd pour ce matériel.</p></div>
+      <div><h4>Ce que j'ai fait</h4><p>J'ai démarré le PC sur une clé USB et je l'ai passé sous Linux Mint, un système plus léger.</p></div>
+      <div><h4>Résultat</h4><p>Le PC sert à nouveau. Il devient la base de mon projet de <a href="#valise">valise de diagnostic automobile</a>.</p></div>
+    </div>
+    <div class="proj-photos">
+      <figure>
+        <img src="images/pc2-ouvert.jpg" alt="Intérieur du PC portable : batterie, carte mère, dissipateur et ventilateur" loading="lazy">
+        <figcaption>1. Le portable ouvert</figcaption>
+      </figure>
+      <figure>
+        <img src="images/pc2-demarrage-usb.jpg" alt="Menu de démarrage du PC portable ASUS avec la clé USB sélectionnée" loading="lazy">
+        <figcaption>2. Démarrage sur la clé USB</figcaption>
+      </figure>
+      <figure>
+        <img src="images/pc2-terminal.jpg" alt="Terminal Linux Mint pendant la mise à jour de la liste des paquets" loading="lazy">
+        <figcaption>3. Mise à jour des paquets sous Linux Mint</figcaption>
+      </figure>
+    </div>
+    <div class="proj-tags"><span class="tl-tag">Linux Mint</span><span class="tl-tag">Démarrage USB</span><span class="tl-tag">Terminal</span><span class="tl-tag">Remise en service</span></div>
+  </article>
 </section>
 
 <section id="software" class="wrap">
   <div class="eyebrow">Terminal</div>
   <h2>Software</h2>
   <p class="section-sub">Ce que je fais côté logiciel.</p>
-  <!-- Quand le premier projet est ajouté, remplacer ce bloc par <div class="proj-grid"> … </div> -->
-  <div class="proj-empty"><span class="wip">[EN COURS]</span> Premier projet bientôt en ligne.</div>
+  <article class="proj" id="valise">
+    <div class="proj-top"><h3>Valise de diagnostic automobile</h3><span class="status-tag status-wip">EN COURS</span></div>
+    <p class="proj-intro">Je transforme l'ancien PC portable ASUS en valise de diagnostic pour véhicule, avec un logiciel open source.</p>
+    <div class="proj-steps">
+      <div><h4>Objectif</h4><p>Lire les informations d'un véhicule avec un PC de récupération.</p></div>
+      <div><h4>Déjà fait</h4><p>Le PC tourne sous Linux Mint et le logiciel de diagnostic est en place.</p></div>
+      <div><h4>Prochaine étape</h4><p>Recevoir la prise OBD, en cours d'achat, puis faire les premiers essais sur un véhicule.</p></div>
+    </div>
+    <div class="proj-tags"><span class="tl-tag">Open source</span><span class="tl-tag">Linux Mint</span><span class="tl-tag">OBD</span></div>
+  </article>
 </section>
 
 <footer>© 2026 Jérôme Dargenton — Portfolio technicien informatique</footer>
